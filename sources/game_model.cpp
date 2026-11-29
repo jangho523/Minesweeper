@@ -79,7 +79,7 @@ namespace Minesweeper {
     {
         if (gameState == GameState::Playing)
         {
-            if (board[row][col].state == CellState::Covered)
+            if (board[row][col].state == CellState::Covered || board[row][col].state == CellState::Questioned)
             {
                 board[row][col].state = CellState::Revealed;
 
@@ -104,6 +104,10 @@ namespace Minesweeper {
                 board[row][col].state = CellState::Flagged;
             }
             else if (board[row][col].state == CellState::Flagged)
+            {
+                board[row][col].state = CellState::Questioned;
+            }
+            else if (board[row][col].state == CellState::Questioned)
             {
                 board[row][col].state = CellState::Covered;
             }
