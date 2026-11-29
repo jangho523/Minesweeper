@@ -61,5 +61,15 @@ namespace Minesweeper {
     void GameModel::revealCell(int row, int col)
     {
         board[row][col].state = CellState::Revealed;
+
+        if (board[row][col].isMine)
+        {
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    if (board[i][j].isMine)
+                        board[i][j].state = CellState::Revealed;
+                }
+            }
+        }
     }
 }
