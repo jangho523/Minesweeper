@@ -21,6 +21,12 @@ namespace Minesweeper {
     public:
         void generateBoard();
         void calculateAdjacentMines();
+        void revealCell(int row, int col);
+
+        // Getters
+        Cell& getCell(int row, int col) { return board[row][col];}
+        int getRows() const { return rows; }
+        int getCols() const { return cols; }
 
     private:
         int rows = 9;

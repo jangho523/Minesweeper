@@ -1,6 +1,7 @@
 #pragma once
 #include "game_model.hpp"
 #include "game_view.hpp"
+#include "game_controller.hpp"
 
 namespace Minesweeper {
     class GameManager {
@@ -13,5 +14,6 @@ namespace Minesweeper {
     private:
         GameModel model;
         GameView view;
+        GameController controller;
     };
 }

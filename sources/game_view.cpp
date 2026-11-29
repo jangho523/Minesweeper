@@ -14,16 +14,27 @@ namespace Minesweeper {
         questioned = LoadTexture("resources/cell_questioned.png");
         revealed = LoadTexture("resources/cell_revealed.png");
 
+        //SetTextureFilter(covered, TEXTURE_FILTER_BILINEAR);
 	}
 
-    void GameView::drawCell(int row, int col) {
-        DrawTextureEx(covered, { (float)(col * 48), (float)(row * 48) }, 0, 3.0f, WHITE);
+    void GameView::drawCell(int row, int col, GameModel& model) {
+        Cell& cell = model.getCell(row, col);
+
+        Texture2D texture = covered;
+
+        switch (cell.state) {
+        case CellState::Revealed:
+            texture = revealed;
+            break;
+        }
+
+        DrawTextureEx(texture, { (float)(boardX + col * cellSize), (float)(boardY + row * cellSize) }, 0, cellSize / 16.0f, WHITE);
     }
 
-    void GameView::drawBoard() {
-        for (int row = 0; row < 9; ++row) {
-            for (int col = 0; col < 9; ++col) {
-                drawCell(row, col);
+    void GameView::drawBoard(GameModel& model) {
+        for (int row = 0; row < model.getRows(); ++row) {
+            for (int col = 0; col < model.getCols(); ++col) {
+                drawCell(row, col, model);
             }
         }
     }

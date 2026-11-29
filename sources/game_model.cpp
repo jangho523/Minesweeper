@@ -57,4 +57,9 @@ namespace Minesweeper {
             }
         }
     }
+
+    void GameModel::revealCell(int row, int col)
+    {
+        board[row][col].state = CellState::Revealed;
+    }
 }
