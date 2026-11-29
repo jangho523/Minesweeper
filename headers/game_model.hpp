@@ -31,6 +31,7 @@ namespace Minesweeper {
         void toggleFlag(int row, int col);
         void checkWin();
         void gameOver();
+        void replaceMine(int row, int col);
 
         // Getters
         Cell& getCell(int row, int col) { return board[row][col]; }
@@ -43,6 +44,7 @@ namespace Minesweeper {
         int rows = 9;
         int cols = 9;
         int mineCount = 10;
+        bool isFirstClick = true;
 
         std::vector<std::vector<Cell>> board;
     };

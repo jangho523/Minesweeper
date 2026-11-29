@@ -80,6 +80,16 @@ namespace Minesweeper {
         {
             if (board[row][col].state == CellState::Covered || board[row][col].state == CellState::Questioned)
             {
+                if (isFirstClick)
+                {
+                    if (board[row][col].isMine)
+                    {
+                        replaceMine(row, col);
+                    }
+
+                    isFirstClick = false;
+                }
+
                 board[row][col].state = CellState::Revealed;
 
                 // Game over
@@ -87,9 +97,11 @@ namespace Minesweeper {
                 {
                     gameOver();
                 }
+                else
+                {
+                    checkWin();
+                }
             }
-
-            checkWin();
         }
     }
 
@@ -144,5 +156,23 @@ namespace Minesweeper {
                 }
             }
         }
+    }
+
+    void GameModel::replaceMine(int row, int col) {
+        bool hasReplaced = false;
+
+        while (!hasReplaced) {
+            int newRow = GetRandomValue(0, rows - 1);
+            int newCol = GetRandomValue(0, cols - 1);
+
+            if (!board[newRow][newCol].isMine)
+            {
+                board[newRow][newCol].isMine = true;
+                board[row][col].isMine = false;
+                calculateAdjacentMines();
+                hasReplaced = true;
+            }
+        }
+
     }
 }
