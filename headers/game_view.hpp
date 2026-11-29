@@ -22,7 +22,7 @@ namespace Minesweeper {
         Texture2D revealed;
         Texture2D mineExploded;
         Texture2D mineResult;
-        Texture2D flaged;
+        Texture2D flagged;
         Texture2D questioned;
     };
 }

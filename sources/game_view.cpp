@@ -8,7 +8,7 @@ namespace Minesweeper {
             );
         }
         covered = LoadTexture("resources/cell_covered.png");
-        flaged = LoadTexture("resources/cell_flagged.png");
+        flagged = LoadTexture("resources/cell_flagged.png");
         mineExploded = LoadTexture("resources/cell_mineexploded.png");
         mineResult = LoadTexture("resources/cell_mineresult.png");
         questioned = LoadTexture("resources/cell_questioned.png");
@@ -24,7 +24,20 @@ namespace Minesweeper {
 
         switch (cell.state) {
         case CellState::Revealed:
-            texture = revealed;
+            if (cell.isMine)
+                texture = mineExploded;
+            else if (cell.adjacentMines > 0)
+                texture = numbers[cell.adjacentMines];
+            else
+                texture = revealed;
+            break;
+
+        case CellState::Flagged:
+            texture = flagged;
+            break;
+
+        case CellState::Questioned:
+            texture = questioned;
             break;
         }
 
@@ -44,7 +57,7 @@ namespace Minesweeper {
             UnloadTexture(numbers[i]);
         }
         UnloadTexture(covered);
-        UnloadTexture(flaged);
+        UnloadTexture(flagged);
         UnloadTexture(mineExploded);
         UnloadTexture(mineResult);
         UnloadTexture(questioned);
