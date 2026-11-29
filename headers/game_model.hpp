@@ -22,6 +22,7 @@ namespace Minesweeper {
         void generateBoard();
         void calculateAdjacentMines();
         void revealCell(int row, int col);
+        void toggleFlag(int row, int col);
 
         // Getters
         Cell& getCell(int row, int col) { return board[row][col];}

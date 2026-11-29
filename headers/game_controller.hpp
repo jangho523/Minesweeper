@@ -7,5 +7,8 @@ namespace Minesweeper {
     class GameController {
     public:
         void handleInput(GameView& view, GameModel& model);
+
+    private:
+        bool isInsideBoard(int x, int y, GameView& view, GameModel& model);
     };
 }

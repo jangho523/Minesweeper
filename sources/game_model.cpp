@@ -60,16 +60,27 @@ namespace Minesweeper {
 
     void GameModel::revealCell(int row, int col)
     {
-        board[row][col].state = CellState::Revealed;
-
-        if (board[row][col].isMine)
+        if (board[row][col].state == CellState::Covered)
         {
-            for (int i = 0; i < rows; i++) {
-                for (int j = 0; j < cols; j++) {
-                    if (board[i][j].isMine)
-                        board[i][j].state = CellState::Revealed;
+            board[row][col].state = CellState::Revealed;
+
+            if (board[row][col].isMine)
+            {
+                for (int i = 0; i < rows; i++) {
+                    for (int j = 0; j < cols; j++) {
+                        if (board[i][j].isMine)
+                            board[i][j].state = CellState::Revealed;
+                    }
                 }
             }
         }
+    }
+
+    void GameModel::toggleFlag(int row, int col)
+    {
+        if (board[row][col].state == CellState::Covered)
+            board[row][col].state = CellState::Flagged;
+        else if (board[row][col].state == CellState::Flagged)
+            board[row][col].state = CellState::Covered;
     }
 }
