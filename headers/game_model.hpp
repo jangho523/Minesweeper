@@ -32,6 +32,7 @@ namespace Minesweeper {
         void checkWin();
         void gameOver();
         void replaceMine(int row, int col);
+        void reset();
 
         // Getters
         Cell& getCell(int row, int col) { return board[row][col]; }

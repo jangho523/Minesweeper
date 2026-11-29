@@ -8,6 +8,7 @@ namespace Minesweeper {
         void loadTextures();
         void drawCell(int row, int col, GameModel& model);
         void drawBoard(GameModel& model);
+        void drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld);
         void unloadTextures();
 
 
@@ -15,6 +16,9 @@ namespace Minesweeper {
         int cellSize = 24;
         int boardX = 40;
         int boardY = 100;
+        int resetX = 132;
+        int resetY = 55;
+        int resetSize = 32;
 
     private:
         Texture2D numbers[9];
@@ -24,5 +28,6 @@ namespace Minesweeper {
         Texture2D mineResult;
         Texture2D flagged;
         Texture2D questioned;
+        Texture2D resetTexture[5];
     };
 }

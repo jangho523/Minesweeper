@@ -3,7 +3,7 @@
 
 namespace Minesweeper {
 	void GameModel::generateBoard() {
-		board.resize(rows, std::vector<Cell>(cols));
+		board.assign(rows, std::vector<Cell>(cols));
 		
         int placedMines = 0;
 
@@ -174,5 +174,13 @@ namespace Minesweeper {
             }
         }
 
+    }
+
+    void GameModel::reset() {
+        gameState = GameState::Playing;
+        isFirstClick = true;
+
+        generateBoard();
+        calculateAdjacentMines();
     }
 }

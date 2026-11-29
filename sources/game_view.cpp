@@ -4,8 +4,7 @@ namespace Minesweeper {
 	void GameView::loadTextures() {
         // Numbers
         for (int i = 1; i <= 8; ++i) {
-            numbers[i] = LoadTexture(TextFormat("resources/cell_%d.png", i)
-            );
+            numbers[i] = LoadTexture(TextFormat("resources/cell_%d.png", i));
         }
         covered = LoadTexture("resources/cell_covered.png");
         flagged = LoadTexture("resources/cell_flagged.png");
@@ -13,6 +12,9 @@ namespace Minesweeper {
         mineResult = LoadTexture("resources/cell_mineresult.png");
         questioned = LoadTexture("resources/cell_questioned.png");
         revealed = LoadTexture("resources/cell_revealed.png");
+        for (int i = 0; i < 5; ++i) {
+            resetTexture[i] = LoadTexture(TextFormat("resources/button_%d.png", i));
+        }
 
         //SetTextureFilter(covered, TEXTURE_FILTER_BILINEAR);
 	}
@@ -52,6 +54,29 @@ namespace Minesweeper {
         }
     }
 
+    void GameView::drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld) {
+        int index = 0;
+
+        if (model.getGameState() == GameState::Lost)
+        {
+            index = 1;
+        }
+        else if (model.getGameState() == GameState::Won)
+        {
+            index = 2;
+        }
+        else if (isPressed)
+        {
+            index = 3;
+        }
+        else if (isResetButtonHeld)
+        {
+            index = 4;
+        }
+
+        DrawTextureEx(resetTexture[index], { (float)resetX, (float)resetY }, 0, resetSize / (float)resetTexture[index].width, WHITE);
+    }
+
     void GameView::unloadTextures() {
         for (int i = 1; i <= 8; ++i) {
             UnloadTexture(numbers[i]);
@@ -62,5 +87,8 @@ namespace Minesweeper {
         UnloadTexture(mineResult);
         UnloadTexture(questioned);
         UnloadTexture(revealed);
+        for (int i = 0; i < 5; ++i) {
+            UnloadTexture(resetTexture[i]);
+        }
     }
 }

@@ -2,8 +2,7 @@
 
 namespace Minesweeper {
     void GameManager::init() {
-        model.generateBoard();
-        model.calculateAdjacentMines();
+        model.reset();
         view.loadTextures();
     }
 
@@ -14,6 +13,7 @@ namespace Minesweeper {
 
     void GameManager::draw() {
         view.drawBoard(model);
+        view.drawResetButton(model, controller.isMouseHeld(view, model), controller.isResetButtonHeld(view));
     }
 
     void GameManager::shutdown() {
