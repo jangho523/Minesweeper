@@ -61,15 +61,15 @@ namespace Minesweeper {
         {
             index = 1;
         }
-        else if (model.getGameState() == GameState::Won)
+        if (model.getGameState() == GameState::Won)
         {
             index = 2;
         }
-        else if (isPressed)
+        if (isPressed && model.getGameState() == GameState::Playing)
         {
             index = 3;
         }
-        else if (isResetButtonHeld)
+        if (isResetButtonHeld)
         {
             index = 4;
         }
