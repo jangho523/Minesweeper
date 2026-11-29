@@ -29,7 +29,7 @@ namespace Minesweeper {
         void calculateAdjacentMines();
         void revealCell(int row, int col);
         void toggleFlag(int row, int col);
-        bool checkWin();
+        void checkWin();
         void gameOver();
 
         // Getters

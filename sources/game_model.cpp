@@ -75,8 +75,7 @@ namespace Minesweeper {
         }
     }
 
-    void GameModel::revealCell(int row, int col)
-    {
+    void GameModel::revealCell(int row, int col) {
         if (gameState == GameState::Playing)
         {
             if (board[row][col].state == CellState::Covered || board[row][col].state == CellState::Questioned)
@@ -92,11 +91,9 @@ namespace Minesweeper {
 
             checkWin();
         }
-
     }
 
-    void GameModel::toggleFlag(int row, int col)
-    {
+    void GameModel::toggleFlag(int row, int col) {
         if (gameState == GameState::Playing)
         {
             if (board[row][col].state == CellState::Covered)
@@ -114,24 +111,31 @@ namespace Minesweeper {
         }
     }
 
-    bool GameModel::checkWin()
-    {
+    void GameModel::checkWin() {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (board[i][j].state != CellState::Revealed && !board[i][j].isMine)
                 {
-                    return false;
+                    return;
                 }
             }
         }
 
         gameState = GameState::Won;
-        return true;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (board[i][j].isMine)
+                {
+                    board[i][j].state = CellState::Flagged;
+                }
+            }
+        }
     }
 
-    void GameModel::gameOver()
-    {
+    void GameModel::gameOver() {
         gameState = GameState::Lost;
+
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (board[i][j].isMine)
