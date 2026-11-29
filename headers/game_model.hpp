@@ -2,6 +2,12 @@
 #include <vector>
 
 namespace Minesweeper {
+    enum class GameState {
+        Playing,
+        Won,
+        Lost
+    };
+
     enum class CellState
     {
         Covered,
@@ -28,10 +34,12 @@ namespace Minesweeper {
 
         // Getters
         Cell& getCell(int row, int col) { return board[row][col]; }
-        int getRows() const { return rows; }
-        int getCols() const { return cols; }
+        int getRows() { return rows; }
+        int getCols() { return cols; }
+        GameState getGameState() { return gameState; }
 
     private:
+        GameState gameState = GameState::Playing;
         int rows = 9;
         int cols = 9;
         int mineCount = 10;

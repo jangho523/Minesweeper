@@ -1,6 +1,5 @@
 #include "game_model.hpp"
 #include "raylib.h"
-#include <iostream>
 
 namespace Minesweeper {
 	void GameModel::generateBoard() {
@@ -78,30 +77,36 @@ namespace Minesweeper {
 
     void GameModel::revealCell(int row, int col)
     {
-        if (board[row][col].state == CellState::Covered)
+        if (gameState == GameState::Playing)
         {
-            board[row][col].state = CellState::Revealed;
-
-            // Game over
-            if (board[row][col].isMine)
+            if (board[row][col].state == CellState::Covered)
             {
-                gameOver();
-            }
-        }
+                board[row][col].state = CellState::Revealed;
 
-        checkWin();
+                // Game over
+                if (board[row][col].isMine)
+                {
+                    gameOver();
+                }
+            }
+
+            checkWin();
+        }
 
     }
 
     void GameModel::toggleFlag(int row, int col)
     {
-        if (board[row][col].state == CellState::Covered)
+        if (gameState == GameState::Playing)
         {
-            board[row][col].state = CellState::Flagged;
-        }
-        else if (board[row][col].state == CellState::Flagged)
-        {
-            board[row][col].state = CellState::Covered;
+            if (board[row][col].state == CellState::Covered)
+            {
+                board[row][col].state = CellState::Flagged;
+            }
+            else if (board[row][col].state == CellState::Flagged)
+            {
+                board[row][col].state = CellState::Covered;
+            }
         }
     }
 
@@ -116,13 +121,13 @@ namespace Minesweeper {
             }
         }
 
-        std::cout << "win!" << std::endl;
+        gameState = GameState::Won;
         return true;
     }
 
     void GameModel::gameOver()
     {
-        std::cout << "lose!" << std::endl;
+        gameState = GameState::Lost;
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (board[i][j].isMine)
