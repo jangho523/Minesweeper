@@ -1,5 +1,6 @@
 #include "game_model.hpp"
 #include "raylib.h"
+#include <iostream>
 
 namespace Minesweeper {
 	void GameModel::generateBoard() {
@@ -11,7 +12,8 @@ namespace Minesweeper {
             int row = GetRandomValue(0, rows - 1);
             int col = GetRandomValue(0, cols - 1);
 
-            if (!board[row][col].isMine) {
+            if (!board[row][col].isMine)
+            {
                 board[row][col].isMine = true;
                 ++placedMines;
             }
@@ -25,35 +27,51 @@ namespace Minesweeper {
 
                 // Top Left
                 if (i > 0 && j > 0 && board[i - 1][j - 1].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Top
                 if (i > 0 && board[i - 1][j].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Top Right
                 if (i > 0 && j < cols - 1 && board[i - 1][j + 1].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Left
                 if (j > 0 && board[i][j - 1].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Right
                 if (j < cols - 1 && board[i][j + 1].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Bottom Left
                 if (i < rows - 1 && j > 0 && board[i + 1][j - 1].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Bottom
                 if (i < rows - 1 && board[i + 1][j].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
 
                 // Bottom Right
                 if (i < rows - 1 && j < cols - 1 && board[i + 1][j + 1].isMine)
+                {
                     ++board[i][j].adjacentMines;
+                }
             }
         }
     }
@@ -64,23 +82,54 @@ namespace Minesweeper {
         {
             board[row][col].state = CellState::Revealed;
 
+            // Game over
             if (board[row][col].isMine)
             {
-                for (int i = 0; i < rows; i++) {
-                    for (int j = 0; j < cols; j++) {
-                        if (board[i][j].isMine)
-                            board[i][j].state = CellState::Revealed;
-                    }
-                }
+                gameOver();
             }
         }
+
+        checkWin();
+
     }
 
     void GameModel::toggleFlag(int row, int col)
     {
         if (board[row][col].state == CellState::Covered)
+        {
             board[row][col].state = CellState::Flagged;
+        }
         else if (board[row][col].state == CellState::Flagged)
+        {
             board[row][col].state = CellState::Covered;
+        }
+    }
+
+    bool GameModel::checkWin()
+    {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (board[i][j].state != CellState::Revealed && !board[i][j].isMine)
+                {
+                    return false;
+                }
+            }
+        }
+
+        std::cout << "win!" << std::endl;
+        return true;
+    }
+
+    void GameModel::gameOver()
+    {
+        std::cout << "lose!" << std::endl;
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (board[i][j].isMine)
+                {
+                    board[i][j].state = CellState::Revealed;
+                }
+            }
+        }
     }
 }
