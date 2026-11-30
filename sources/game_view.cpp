@@ -17,7 +17,20 @@ namespace Minesweeper {
             resetTexture[i] = LoadTexture(TextFormat("resources/button_%d.png", i));
         }
 
+        //for (int i = 1; i <= 8; ++i) {
+        //    SetTextureFilter(numbers[i], TEXTURE_FILTER_BILINEAR);
+        //}
         //SetTextureFilter(covered, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(flagged, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(wrongFlagged, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(mineExploded, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(mineResult, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(questioned, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(revealed, TEXTURE_FILTER_BILINEAR);
+        //SetTextureFilter(questioned, TEXTURE_FILTER_BILINEAR);
+        //for (int i = 0; i < 5; ++i) {
+        //    SetTextureFilter(resetTexture[i], TEXTURE_FILTER_BILINEAR);
+        //}
 	}
 
     void GameView::drawCell(int row, int col, GameModel& model) {
@@ -61,7 +74,7 @@ namespace Minesweeper {
             break;
         }
 
-        DrawTextureEx(texture, { (float)(boardX + col * cellSize), (float)(boardY + row * cellSize) }, 0, cellSize / 16.0f, WHITE);
+        DrawTextureEx(texture, { (float)(leftMargin + col * cellSize), (float)(topMargin + row * cellSize) }, 0, cellSize / 16.0f, WHITE);
     }
 
     void GameView::drawBoard(GameModel& model) {
@@ -92,20 +105,37 @@ namespace Minesweeper {
             index = 4;
         }
 
-        DrawTextureEx(resetTexture[index], { (float)resetX, (float)resetY }, 0, resetSize / (float)resetTexture[index].width, WHITE);
+        DrawTextureEx(resetTexture[index], { (float)(GetScreenWidth() - resetSize) / 2, (float)resetY }, 0, resetSize / (float)resetTexture[index].width, WHITE);
     }
 
     void GameView::drawStatistics(GameModel& model) {
         if (model.getGameState() != GameState::Playing)
         {
-            DrawText(TextFormat("Left Clicks: %d", model.getLeftClicks()), boardX, boardY + model.getRows() * cellSize + 20, 20, DARKGRAY);
-            DrawText(TextFormat("Right Clicks: %d", model.getRightClicks()), boardX, boardY + model.getRows() * cellSize + 20 + 25, 20, DARKGRAY);
+            DrawText(TextFormat("Left Clicks: %d", model.getLeftClicks()), leftMargin, topMargin + model.getRows() * cellSize + 20, 20, DARKGRAY);
+            DrawText(TextFormat("Right Clicks: %d", model.getRightClicks()), leftMargin, topMargin + model.getRows() * cellSize + 20 + 25, 20, DARKGRAY);
         }
     }
 
     void GameView::drawTimer(GameModel& model)
     {
-        DrawText(TextFormat("Time: %.1f", model.getTimer()), 175, 70, 20, BLACK);
+        DrawText(TextFormat("%.1f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 10, timerY, 30, BLACK);
+    }
+
+    void GameView::drawDifficulty(GameModel& model)
+    {
+        DrawRectangleRounded({ (float)difficultyX, (float)difficultyY, (float)difficultySizeX, (float)difficultySizeY }, 0.2f, 8, GetColor(0xF7E5ACFF));
+        
+        switch (model.getGameDifficulty()) {
+        case GameDifficulty::Easy:
+            DrawText("Easy", difficultyX + 15, 26, 20, BLACK);
+            break;
+        case GameDifficulty::Normal:
+            DrawText("Normal", difficultyX + 7, 26, 20, BLACK);
+            break;
+        case GameDifficulty::Hard:
+            DrawText("Hard", difficultyX + 15, 26, 20, BLACK);
+            break;
+        }
     }
 
     void GameView::unloadTextures() {

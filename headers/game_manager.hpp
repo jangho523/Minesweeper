@@ -10,6 +10,7 @@ namespace Minesweeper {
         void update();
         void draw();
         void shutdown();
+        void resizeWindow();
 
     private:
         GameModel model;

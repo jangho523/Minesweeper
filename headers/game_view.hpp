@@ -11,17 +11,23 @@ namespace Minesweeper {
         void drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld);
         void drawStatistics(GameModel& model);
         void drawTimer(GameModel& model);
+        void drawDifficulty(GameModel& model);
         void unloadTextures();
 
 
-
         // board config
-        int cellSize = 24;
-        int boardX = 40;
-        int boardY = 100;
-        int resetX = 132;
-        int resetY = 55;
-        int resetSize = 32;
+        int cellSize = 32;
+        int leftMargin = 20;
+        int rightMargin = 20;
+        int topMargin = 100;
+        int bottomMargin = 100;
+        int resetY = 35;
+        int resetSize = 48;
+        int timerY = 45;
+        int difficultyX = 20;
+        int difficultyY = 20;
+        int difficultySizeX = 80;
+        int difficultySizeY = 30;
 
     private:
         Texture2D numbers[9];

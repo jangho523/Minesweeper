@@ -13,7 +13,7 @@ int main()
         game.update();
 
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(GetColor(0xFFF5E9FF));
 
         game.draw();
 

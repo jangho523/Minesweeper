@@ -194,10 +194,39 @@ namespace Minesweeper {
         generateBoard();
         calculateAdjacentMines();
     }
+
     void GameModel::updateTimer(float deltaTime)
     {
         if (!isFirstClick && gameState == GameState::Playing) {
             timer += deltaTime;
+        }
+    }
+
+    void GameModel::changeDifficulty()
+    {
+        if (gameDifficulty == GameDifficulty::Easy)
+        {
+            gameDifficulty = GameDifficulty::Normal;
+            rows = 16;
+            cols = 16;
+            mineCount = 40;
+            reset();
+        }
+        else if (gameDifficulty == GameDifficulty::Normal)
+        {
+            gameDifficulty = GameDifficulty::Hard;
+            rows = 16;
+            cols = 30;
+            mineCount = 99;
+            reset();
+        }
+        else if (gameDifficulty == GameDifficulty::Hard)
+        {
+            gameDifficulty = GameDifficulty::Easy;
+            rows = 9;
+            cols = 9;
+            mineCount = 10;
+            reset();
         }
     }
 }

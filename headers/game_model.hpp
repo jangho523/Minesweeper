@@ -16,6 +16,12 @@ namespace Minesweeper {
         Questioned
     };
 
+    enum class GameDifficulty {
+        Easy,
+        Normal,
+        Hard
+    };
+
     struct Cell
     {
 		bool isMine = false;
@@ -36,18 +42,21 @@ namespace Minesweeper {
         void replaceMine(int row, int col);
         void reset();
         void updateTimer(float deltaTime);
+        void changeDifficulty();
 
         // Getters
+        GameState getGameState() { return gameState; }
+        GameDifficulty getGameDifficulty() { return gameDifficulty; }
         Cell& getCell(int row, int col) { return board[row][col]; }
         int getRows() { return rows; }
         int getCols() { return cols; }
-        GameState getGameState() { return gameState; }
         int getLeftClicks() { return leftClicks; }
         int getRightClicks() { return rightClicks; }
         float getTimer() { return timer; }
 
     private:
         GameState gameState = GameState::Playing;
+        GameDifficulty gameDifficulty = GameDifficulty::Easy;
         int rows = 9;
         int cols = 9;
         int mineCount = 10;
