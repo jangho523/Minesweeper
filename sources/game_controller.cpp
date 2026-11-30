@@ -26,8 +26,6 @@ namespace Minesweeper {
         {
             model.reset();
         }
-
-
     }
 
     bool GameController::isInsideBoard(int x, int y, GameView& view, GameModel& model) {

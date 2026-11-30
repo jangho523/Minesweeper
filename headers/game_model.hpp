@@ -39,6 +39,8 @@ namespace Minesweeper {
         int getRows() { return rows; }
         int getCols() { return cols; }
         GameState getGameState() { return gameState; }
+        int getLeftClicks() { return leftClicks; }
+        int getRightClicks() { return rightClicks; }
 
     private:
         GameState gameState = GameState::Playing;
@@ -46,6 +48,8 @@ namespace Minesweeper {
         int cols = 9;
         int mineCount = 10;
         bool isFirstClick = true;
+        int leftClicks = 0;
+        int rightClicks = 0;
 
         std::vector<std::vector<Cell>> board;
     };

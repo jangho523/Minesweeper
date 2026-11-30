@@ -9,6 +9,7 @@ namespace Minesweeper {
         void drawCell(int row, int col, GameModel& model);
         void drawBoard(GameModel& model);
         void drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld);
+        void drawStatistics(GameModel& model);
         void unloadTextures();
 
 

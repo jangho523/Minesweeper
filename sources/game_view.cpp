@@ -77,6 +77,14 @@ namespace Minesweeper {
         DrawTextureEx(resetTexture[index], { (float)resetX, (float)resetY }, 0, resetSize / (float)resetTexture[index].width, WHITE);
     }
 
+    void GameView::drawStatistics(GameModel& model) {
+        if (model.getGameState() != GameState::Playing)
+        {
+            DrawText(TextFormat("Left Clicks: %d", model.getLeftClicks()), boardX, boardY + model.getRows() * cellSize + 20, 20, DARKGRAY);
+            DrawText(TextFormat("Right Clicks: %d", model.getRightClicks()), boardX, boardY + model.getRows() * cellSize + 20 + 25, 20, DARKGRAY);
+        }
+    }
+
     void GameView::unloadTextures() {
         for (int i = 1; i <= 8; ++i) {
             UnloadTexture(numbers[i]);

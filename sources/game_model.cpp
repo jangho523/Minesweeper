@@ -90,6 +90,7 @@ namespace Minesweeper {
                     isFirstClick = false;
                 }
 
+                ++leftClicks;
                 board[row][col].state = CellState::Revealed;
 
                 // Game over
@@ -120,6 +121,7 @@ namespace Minesweeper {
             {
                 board[row][col].state = CellState::Covered;
             }
+            ++rightClicks;
         }
     }
 
@@ -179,6 +181,8 @@ namespace Minesweeper {
     void GameModel::reset() {
         gameState = GameState::Playing;
         isFirstClick = true;
+        leftClicks = 0;
+        rightClicks = 0;
 
         generateBoard();
         calculateAdjacentMines();
