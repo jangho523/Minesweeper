@@ -12,9 +12,9 @@ namespace Minesweeper {
         void drawStatistics(GameModel& model);
         void drawTimer(GameModel& model);
         void drawDifficulty(GameModel& model);
-		void drawTotalMines(GameModel& model);
+        void drawTotalMines(GameModel& model);
+        void drawExplosionParticles(GameModel& model);
         void unloadTextures();
-
 
         // board config
         int cellSize = 32;
@@ -29,8 +29,8 @@ namespace Minesweeper {
         int difficultyY = 12;
         int difficultySizeX = 80;
         int difficultySizeY = 30;
-		int difficultyTextOffsetX = 10;
-		int difficultyTextOffsetY = 17;
+        int difficultyTextOffsetX = 10;
+        int difficultyTextOffsetY = 17;
         int mineCountY = 55;
         int mineCountTextY = 62;
 
@@ -44,5 +44,8 @@ namespace Minesweeper {
         Texture2D wrongFlagged;
         Texture2D questioned;
         Texture2D resetTexture[5];
+        Texture2D explosionParticle[8];
+
+        float explosionTimer = 0.0f;
     };
 }

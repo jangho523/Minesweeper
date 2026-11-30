@@ -96,7 +96,10 @@ namespace Minesweeper {
                 // Game over
                 if (board[row][col].isMine)
                 {
+					isMineExploded = true;
                     board[row][col].isExploded = true;
+                    explodedRow = row;
+                    explodedCol = col;
                     gameOver();
                 }
                 else
@@ -200,7 +203,8 @@ namespace Minesweeper {
 
     void GameModel::updateTimer(float deltaTime)
     {
-        if (!isFirstClick && gameState == GameState::Playing) {
+        if (!isFirstClick && gameState == GameState::Playing)
+        {
             timer += deltaTime;
         }
     }

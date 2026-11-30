@@ -55,6 +55,12 @@ namespace Minesweeper {
 		int getMineCount() { return mineCount; }
 		int getFlagCount() { return flagCount; }
         float getTimer() { return timer; }
+		bool getIsMineExploded() { return isMineExploded; }
+        int getExplodedRow() { return explodedRow; }
+        int getExplodedCol() { return explodedCol; }
+
+        // Setters
+		void setIsMineExploded(bool value) { isMineExploded = value; }
 
     private:
         GameState gameState = GameState::Playing;
@@ -67,7 +73,9 @@ namespace Minesweeper {
         int leftClicks = 0;
         int rightClicks = 0;
         float timer = 0.0f;
-
+        bool isMineExploded = false;
+        int explodedRow = -1;
+        int explodedCol = -1;
 
         std::vector<std::vector<Cell>> board;
     };

@@ -27,6 +27,7 @@ namespace Minesweeper {
         view.drawTimer(model);
         view.drawDifficulty(model);
         view.drawTotalMines(model);
+        view.drawExplosionParticles(model);
     }
 
     void GameManager::shutdown() {
