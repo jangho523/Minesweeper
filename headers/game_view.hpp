@@ -10,7 +10,9 @@ namespace Minesweeper {
         void drawBoard(GameModel& model);
         void drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld);
         void drawStatistics(GameModel& model);
+        void drawTimer(GameModel& model);
         void unloadTextures();
+
 
 
         // board config

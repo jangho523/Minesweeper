@@ -103,6 +103,11 @@ namespace Minesweeper {
         }
     }
 
+    void GameView::drawTimer(GameModel& model)
+    {
+        DrawText(TextFormat("Time: %.1f", model.getTimer()), 175, 70, 20, BLACK);
+    }
+
     void GameView::unloadTextures() {
         for (int i = 1; i <= 8; ++i) {
             UnloadTexture(numbers[i]);

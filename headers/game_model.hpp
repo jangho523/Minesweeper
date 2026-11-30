@@ -35,6 +35,7 @@ namespace Minesweeper {
         void gameOver();
         void replaceMine(int row, int col);
         void reset();
+        void updateTimer(float deltaTime);
 
         // Getters
         Cell& getCell(int row, int col) { return board[row][col]; }
@@ -43,6 +44,7 @@ namespace Minesweeper {
         GameState getGameState() { return gameState; }
         int getLeftClicks() { return leftClicks; }
         int getRightClicks() { return rightClicks; }
+        float getTimer() { return timer; }
 
     private:
         GameState gameState = GameState::Playing;
@@ -52,6 +54,8 @@ namespace Minesweeper {
         bool isFirstClick = true;
         int leftClicks = 0;
         int rightClicks = 0;
+        float timer = 0.0f;
+
 
         std::vector<std::vector<Cell>> board;
     };

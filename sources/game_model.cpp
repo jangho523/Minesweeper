@@ -189,8 +189,15 @@ namespace Minesweeper {
         isFirstClick = true;
         leftClicks = 0;
         rightClicks = 0;
+        timer = 0.f;
 
         generateBoard();
         calculateAdjacentMines();
+    }
+    void GameModel::updateTimer(float deltaTime)
+    {
+        if (!isFirstClick && gameState == GameState::Playing) {
+            timer += deltaTime;
+        }
     }
 }
