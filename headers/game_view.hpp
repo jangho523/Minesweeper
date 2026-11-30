@@ -12,6 +12,7 @@ namespace Minesweeper {
         void drawStatistics(GameModel& model);
         void drawTimer(GameModel& model);
         void drawDifficulty(GameModel& model);
+		void drawTotalMines(GameModel& model);
         void unloadTextures();
 
 
@@ -25,9 +26,13 @@ namespace Minesweeper {
         int resetSize = 48;
         int timerY = 45;
         int difficultyX = 20;
-        int difficultyY = 20;
+        int difficultyY = 12;
         int difficultySizeX = 80;
         int difficultySizeY = 30;
+		int difficultyTextOffsetX = 10;
+		int difficultyTextOffsetY = 17;
+        int mineCountY = 55;
+        int mineCountTextY = 62;
 
     private:
         Texture2D numbers[9];

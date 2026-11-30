@@ -113,10 +113,12 @@ namespace Minesweeper {
             if (board[row][col].state == CellState::Covered)
             {
                 board[row][col].state = CellState::Flagged;
+                ++flagCount;
             }
             else if (board[row][col].state == CellState::Flagged)
             {
                 board[row][col].state = CellState::Questioned;
+                --flagCount;
             }
             else if (board[row][col].state == CellState::Questioned)
             {
@@ -189,6 +191,7 @@ namespace Minesweeper {
         isFirstClick = true;
         leftClicks = 0;
         rightClicks = 0;
+        flagCount = 0;
         timer = 0.f;
 
         generateBoard();

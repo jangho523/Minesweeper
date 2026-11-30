@@ -118,7 +118,7 @@ namespace Minesweeper {
 
     void GameView::drawTimer(GameModel& model)
     {
-        DrawText(TextFormat("%.1f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 10, timerY, 30, BLACK);
+        DrawText(TextFormat("%.1f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 10, mineCountY, 30, BLACK);
     }
 
     void GameView::drawDifficulty(GameModel& model)
@@ -127,15 +127,23 @@ namespace Minesweeper {
         
         switch (model.getGameDifficulty()) {
         case GameDifficulty::Easy:
-            DrawText("Easy", difficultyX + 15, 26, 20, BLACK);
+            DrawText("Easy", difficultyX + 15, difficultyTextOffsetY, 20, BLACK);
             break;
         case GameDifficulty::Normal:
-            DrawText("Normal", difficultyX + 7, 26, 20, BLACK);
+            DrawText("Normal", difficultyX + 7, difficultyTextOffsetY, 20, BLACK);
             break;
         case GameDifficulty::Hard:
-            DrawText("Hard", difficultyX + 15, 26, 20, BLACK);
+            DrawText("Hard", difficultyX + 15, difficultyTextOffsetY, 20, BLACK);
             break;
         }
+    }
+
+    void GameView::drawTotalMines(GameModel& model)
+    {
+        DrawTextureEx(mineResult, { (float)leftMargin, (float)mineCountY }, 0, cellSize / 16.0f, WHITE);
+        DrawText(TextFormat("%d", model.getMineCount()), (float)leftMargin + 34, (float)mineCountTextY, 20, DARKGRAY);
+        DrawTextureEx(flagged, { (float)leftMargin + 60, (float)mineCountY }, 0, cellSize / 16.0f, WHITE);
+        DrawText(TextFormat("%d", model.getFlagCount()), (float)leftMargin + 60 + 36, (float)mineCountTextY, 20, DARKGRAY);
     }
 
     void GameView::unloadTextures() {

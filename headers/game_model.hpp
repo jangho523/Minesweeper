@@ -52,6 +52,8 @@ namespace Minesweeper {
         int getCols() { return cols; }
         int getLeftClicks() { return leftClicks; }
         int getRightClicks() { return rightClicks; }
+		int getMineCount() { return mineCount; }
+		int getFlagCount() { return flagCount; }
         float getTimer() { return timer; }
 
     private:
@@ -60,6 +62,7 @@ namespace Minesweeper {
         int rows = 9;
         int cols = 9;
         int mineCount = 10;
+		int flagCount = 0;
         bool isFirstClick = true;
         int leftClicks = 0;
         int rightClicks = 0;
