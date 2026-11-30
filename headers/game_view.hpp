@@ -22,7 +22,7 @@ namespace Minesweeper {
         int rightMargin = 20;
         int topMargin = 100;
         int bottomMargin = 100;
-        int resetY = 35;
+        int resetY = 40;
         int resetSize = 48;
         int timerY = 45;
         int difficultyX = 20;
@@ -45,6 +45,7 @@ namespace Minesweeper {
         Texture2D questioned;
         Texture2D resetTexture[5];
         Texture2D explosionParticle[8];
+        Texture2D clock;
 
         float explosionTimer = 0.0f;
     };

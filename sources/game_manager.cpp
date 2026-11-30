@@ -21,13 +21,27 @@ namespace Minesweeper {
     }
 
     void GameManager::draw() {
+
+        Camera2D camera = { 0 };
+        camera.zoom = 1.0f;
+
+        if (model.getIsMineExploded())
+        {
+            camera.offset = {(float)GetRandomValue(-4, 4), (float)GetRandomValue(-4, 4)};
+        }
+
+        BeginMode2D(camera);
+
         view.drawBoard(model);
+        view.drawExplosionParticles(model);
+
+        EndMode2D();
+
         view.drawResetButton(model, controller.isMouseHeld(view, model), controller.isResetButtonHeld(view));
         view.drawStatistics(model);
         view.drawTimer(model);
         view.drawDifficulty(model);
         view.drawTotalMines(model);
-        view.drawExplosionParticles(model);
     }
 
     void GameManager::shutdown() {

@@ -13,6 +13,7 @@ namespace Minesweeper {
         mineResult = LoadTexture("resources/cell_mineresult.png");
         questioned = LoadTexture("resources/cell_questioned.png");
         revealed = LoadTexture("resources/cell_revealed.png");
+        clock = LoadTexture("resources/clock.png");
         for (int i = 0; i < 5; ++i) {
             resetTexture[i] = LoadTexture(TextFormat("resources/button_%d.png", i));
         }
@@ -120,7 +121,8 @@ namespace Minesweeper {
     }
 
     void GameView::drawTimer(GameModel& model) {
-        DrawText(TextFormat("%.1f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 10, mineCountY, 30, BLACK);
+        DrawTextureEx(clock, { (float)(GetScreenWidth() / 2 + 40 ), (float)timerY + 10 }, 0, cellSize / 32.0f, WHITE);
+        DrawText(TextFormat("%.1f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 30, mineCountY + 3, 30, BLACK);
     }
 
     void GameView::drawDifficulty(GameModel& model) {
@@ -172,6 +174,7 @@ namespace Minesweeper {
         UnloadTexture(mineResult);
         UnloadTexture(questioned);
         UnloadTexture(revealed);
+        UnloadTexture(clock);
         for (int i = 0; i < 5; ++i) {
             UnloadTexture(resetTexture[i]);
         }
