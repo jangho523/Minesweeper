@@ -96,6 +96,7 @@ namespace Minesweeper {
                 // Game over
                 if (board[row][col].isMine)
                 {
+                    board[row][col].isExploded = true;
                     gameOver();
                 }
                 else
@@ -152,9 +153,14 @@ namespace Minesweeper {
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
-                if (board[i][j].isMine)
+                if (board[i][j].isMine && board[i][j].state != CellState::Flagged)
                 {
                     board[i][j].state = CellState::Revealed;
+                }
+
+                if (!board[i][j].isMine && board[i][j].state == CellState::Flagged)
+                {
+                    board[i][j].isWrongFlagged = true;
                 }
             }
         }

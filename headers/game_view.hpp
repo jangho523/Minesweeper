@@ -28,6 +28,7 @@ namespace Minesweeper {
         Texture2D mineExploded;
         Texture2D mineResult;
         Texture2D flagged;
+        Texture2D wrongFlagged;
         Texture2D questioned;
         Texture2D resetTexture[5];
     };

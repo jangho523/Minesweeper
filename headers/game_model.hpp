@@ -21,6 +21,8 @@ namespace Minesweeper {
 		bool isMine = false;
         CellState state = CellState::Covered;
         int adjacentMines = 0;
+        bool isExploded = false;
+        bool isWrongFlagged = false;
     };
 
     class GameModel {
