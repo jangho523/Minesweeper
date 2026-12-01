@@ -43,6 +43,8 @@ namespace Minesweeper {
         void reset();
         void updateTimer(float deltaTime);
         void changeDifficulty();
+        void zeroCascade(int row, int col);
+        void openNeighbor(int row, int col);
 
         // Getters
         GameState getGameState() { return gameState; }

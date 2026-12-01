@@ -2,7 +2,8 @@
 #include "raylib.h"
 
 namespace Minesweeper {
-	void GameModel::generateBoard() {
+	void GameModel::generateBoard()
+    {
 		board.assign(rows, std::vector<Cell>(cols));
 		
         int placedMines = 0;
@@ -19,7 +20,8 @@ namespace Minesweeper {
         }
 	}
 
-    void GameModel::calculateAdjacentMines() {
+    void GameModel::calculateAdjacentMines()
+    {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 board[i][j].adjacentMines = 0;
@@ -75,7 +77,8 @@ namespace Minesweeper {
         }
     }
 
-    void GameModel::revealCell(int row, int col) {
+    void GameModel::revealCell(int row, int col)
+    {
         if (gameState == GameState::Playing)
         {
             if (board[row][col].state == CellState::Covered || board[row][col].state == CellState::Questioned)
@@ -104,13 +107,15 @@ namespace Minesweeper {
                 }
                 else
                 {
+                    zeroCascade(row, col);
                     checkWin();
                 }
             }
         }
     }
 
-    void GameModel::toggleFlag(int row, int col) {
+    void GameModel::toggleFlag(int row, int col)
+    {
         if (gameState == GameState::Playing)
         {
             if (board[row][col].state == CellState::Covered)
@@ -131,7 +136,8 @@ namespace Minesweeper {
         }
     }
 
-    void GameModel::checkWin() {
+    void GameModel::checkWin()
+    {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (board[i][j].state != CellState::Revealed && !board[i][j].isMine)
@@ -153,7 +159,8 @@ namespace Minesweeper {
         }
     }
 
-    void GameModel::gameOver() {
+    void GameModel::gameOver()
+    {
         gameState = GameState::Lost;
 
         for (int i = 0; i < rows; i++) {
@@ -171,7 +178,8 @@ namespace Minesweeper {
         }
     }
 
-    void GameModel::replaceMine(int row, int col) {
+    void GameModel::replaceMine(int row, int col)
+    {
         bool hasReplaced = false;
 
         while (!hasReplaced) {
@@ -189,13 +197,16 @@ namespace Minesweeper {
 
     }
 
-    void GameModel::reset() {
+    void GameModel::reset()
+    {
         gameState = GameState::Playing;
         isFirstClick = true;
         leftClicks = 0;
         rightClicks = 0;
         flagCount = 0;
         timer = 0.f;
+        explodedRow = -1;
+        explodedCol = -1;
 
         generateBoard();
         calculateAdjacentMines();
@@ -234,6 +245,44 @@ namespace Minesweeper {
             cols = 9;
             mineCount = 10;
             reset();
+        }
+    }
+
+    void GameModel::zeroCascade(int row, int col)
+    {
+        if (board[row][col].adjacentMines == 0)
+        {
+            // First row
+            openNeighbor(row - 1, col - 1);
+            openNeighbor(row - 1, col);
+            openNeighbor(row - 1, col + 1);
+
+            // Second row
+            openNeighbor(row, col - 1);
+            openNeighbor(row, col + 1);
+
+            // Thrid row
+            openNeighbor(row + 1, col - 1);
+            openNeighbor(row + 1, col);
+            openNeighbor(row + 1, col + 1);
+        }
+    }
+
+    void GameModel::openNeighbor(int row, int col)
+    {
+        // boundary check
+        if (row >= 0 && col >= 0 && row < rows && col < cols)
+        {
+            // open only if Covered or Questioned AND if not mine
+            if ((board[row][col].state == CellState::Covered || board[row][col].state == CellState::Questioned) && !board[row][col].isMine)
+            {
+                board[row][col].state = CellState::Revealed;
+
+                if (board[row][col].adjacentMines == 0)
+                {
+                    zeroCascade(row, col);
+                }
+            }
         }
     }
 }
