@@ -9,7 +9,8 @@ namespace Minesweeper {
 
     void GameManager::update() {
         GameDifficulty oldDifficulty = model.getGameDifficulty();
-        
+        GameState oldState = model.getGameState();
+
         controller.handleInput(view, model);
         
         model.updateTimer(GetFrameTime());
@@ -17,6 +18,16 @@ namespace Minesweeper {
         if (oldDifficulty != model.getGameDifficulty())
         {
             resizeWindow();
+        }
+
+        if (oldState != GameState::Won && model.getGameState() == GameState::Won)
+        {
+            view.createConfetti();
+        }
+
+        if (model.getGameState() == GameState::Won)
+        {
+            view.updateConfetti(GetFrameTime());
         }
     }
 
@@ -33,7 +44,7 @@ namespace Minesweeper {
         BeginMode2D(camera);
 
         view.drawBoard(model);
-        view.drawExplosionParticles(model);
+        view.drawExplosionParticle(model);
 
         EndMode2D();
 
@@ -42,6 +53,11 @@ namespace Minesweeper {
         view.drawTimer(model);
         view.drawDifficulty(model);
         view.drawTotalMines(model);
+
+        if (model.getGameState() == GameState::Won)
+        {
+            view.drawConfettiParticle(model);
+        }
     }
 
     void GameManager::shutdown() {

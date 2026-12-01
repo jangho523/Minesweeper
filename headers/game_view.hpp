@@ -3,6 +3,13 @@
 #include "game_model.hpp"
 
 namespace Minesweeper {
+    struct Confetti {
+        Vector2 position;
+        Vector2 velocity;
+        float size;
+        Color colour;
+    };
+
     class GameView {
     public:
         void loadTextures();
@@ -13,8 +20,11 @@ namespace Minesweeper {
         void drawTimer(GameModel& model);
         void drawDifficulty(GameModel& model);
         void drawTotalMines(GameModel& model);
-        void drawExplosionParticles(GameModel& model);
+        void drawExplosionParticle(GameModel& model);
+        void drawConfettiParticle(GameModel& model);
         void unloadTextures();
+        void createConfetti();
+        void updateConfetti(float deltatime);
 
         // board config
         int cellSize = 32;
@@ -48,5 +58,6 @@ namespace Minesweeper {
         Texture2D clock;
 
         float explosionTimer = 0.0f;
+        Confetti confetti[100];
     };
 }

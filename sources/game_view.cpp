@@ -1,7 +1,8 @@
 #include "game_view.hpp"
 
 namespace Minesweeper {
-    void GameView::loadTextures() {
+    void GameView::loadTextures()
+    {
         // Numbers
         for (int i = 1; i <= 8; ++i) {
             numbers[i] = LoadTexture(TextFormat("resources/cell_%d.png", i));
@@ -37,7 +38,8 @@ namespace Minesweeper {
         //}
     }
 
-    void GameView::drawCell(int row, int col, GameModel& model) {
+    void GameView::drawCell(int row, int col, GameModel& model)
+    {
         Cell& cell = model.getCell(row, col);
 
         Texture2D texture = covered;
@@ -81,7 +83,8 @@ namespace Minesweeper {
         DrawTextureEx(texture, { (float)(leftMargin + col * cellSize), (float)(topMargin + row * cellSize) }, 0, cellSize / 16.0f, WHITE);
     }
 
-    void GameView::drawBoard(GameModel& model) {
+    void GameView::drawBoard(GameModel& model)
+    {
         for (int row = 0; row < model.getRows(); ++row) {
             for (int col = 0; col < model.getCols(); ++col) {
                 drawCell(row, col, model);
@@ -89,7 +92,8 @@ namespace Minesweeper {
         }
     }
 
-    void GameView::drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld) {
+    void GameView::drawResetButton(GameModel& model, bool isPressed, bool isResetButtonHeld)
+    {
         int index = 0;
 
         if (model.getGameState() == GameState::Lost)
@@ -112,7 +116,8 @@ namespace Minesweeper {
         DrawTextureEx(resetTexture[index], { (float)(GetScreenWidth() - resetSize) / 2, (float)resetY }, 0, resetSize / (float)resetTexture[index].width, WHITE);
     }
 
-    void GameView::drawStatistics(GameModel& model) {
+    void GameView::drawStatistics(GameModel& model)
+    {
         if (model.getGameState() != GameState::Playing)
         {
             DrawText(TextFormat("Left Clicks: %d", model.getLeftClicks()), leftMargin, topMargin + model.getRows() * cellSize + 20, 20, DARKGRAY);
@@ -120,12 +125,14 @@ namespace Minesweeper {
         }
     }
 
-    void GameView::drawTimer(GameModel& model) {
+    void GameView::drawTimer(GameModel& model)
+    {
         DrawTextureEx(clock, { (float)(GetScreenWidth() / 2 + 40 ), (float)timerY + 10 }, 0, cellSize / 32.0f, WHITE);
-        DrawText(TextFormat("%.1f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 30, mineCountY + 3, 30, BLACK);
+        DrawText(TextFormat("%.2f", model.getTimer()), GetScreenWidth() / 2 + resetSize + 30, mineCountY + 3, 30, BLACK);
     }
 
-    void GameView::drawDifficulty(GameModel& model) {
+    void GameView::drawDifficulty(GameModel& model)
+    {
         DrawRectangleRounded({ (float)difficultyX, (float)difficultyY, (float)difficultySizeX, (float)difficultySizeY }, 0.2f, 8, GetColor(0xF7E5ACFF));
 
         switch (model.getGameDifficulty()) {
@@ -141,14 +148,16 @@ namespace Minesweeper {
         }
     }
 
-    void GameView::drawTotalMines(GameModel& model) {
+    void GameView::drawTotalMines(GameModel& model)
+    {
         DrawTextureEx(mineResult, { (float)leftMargin, (float)mineCountY }, 0, cellSize / 16.0f, WHITE);
         DrawText(TextFormat("%d", model.getMineCount()), (float)leftMargin + 34, (float)mineCountTextY, 20, DARKGRAY);
         DrawTextureEx(flagged, { (float)leftMargin + 60, (float)mineCountY }, 0, cellSize / 16.0f, WHITE);
         DrawText(TextFormat("%d", model.getFlagCount()), (float)leftMargin + 60 + 36, (float)mineCountTextY, 20, DARKGRAY);
     }
 
-    void GameView::drawExplosionParticles(GameModel& model) {
+    void GameView::drawExplosionParticle(GameModel& model)
+    {
         if (model.getIsMineExploded())
         {
             explosionTimer += GetFrameTime() * 20;
@@ -163,7 +172,16 @@ namespace Minesweeper {
             DrawTextureEx(explosionParticle[(int)explosionTimer], { (float)(leftMargin + model.getExplodedCol() * cellSize - cellSize), (float)(topMargin + model.getExplodedRow() * cellSize - cellSize) }, 0, cellSize / 16.0f, WHITE);}
     }
 
-    void GameView::unloadTextures() {
+    void GameView::drawConfettiParticle(GameModel& model)
+    {
+        for (Confetti& particle : confetti)
+        {
+            DrawRectangleV(particle.position, { particle.size, particle.size }, particle.colour);
+        }
+    }
+
+    void GameView::unloadTextures()
+    {
         for (int i = 1; i <= 8; ++i) {
             UnloadTexture(numbers[i]);
         }
@@ -181,5 +199,31 @@ namespace Minesweeper {
 		for (int i = 0; i < 8; ++i) {
 			UnloadTexture(explosionParticle[i]);
 		}
+    }
+
+    void GameView::createConfetti()
+    {
+        Color colours[] = { RED, ORANGE, YELLOW, GREEN, BLUE, DARKBLUE, PURPLE, PINK };
+
+        for (int i = 0; i < 100; ++i)
+        {
+            confetti[i].position = { (float)GetRandomValue(0, GetScreenWidth()), -20};
+
+            confetti[i].velocity = {(float)GetRandomValue(-150, 150), (float)GetRandomValue(0, 300)};
+
+            confetti[i].size = (float)GetRandomValue(4, 8);
+            confetti[i].colour = colours[GetRandomValue(0, 7)];
+        }
+    }
+
+    void GameView::updateConfetti(float deltatime)
+    {
+        for (Confetti& particle : confetti)
+        {
+            particle.velocity.y += 200 * deltatime; // Gravity
+
+            particle.position.x += particle.velocity.x * deltatime;
+            particle.position.y += particle.velocity.y * deltatime;
+        }
     }
 }
