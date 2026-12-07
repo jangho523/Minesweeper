@@ -20,6 +20,15 @@ namespace Minesweeper {
             model.toggleFlag(row, col);
         }
 
+        // Chording
+        if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
+        {
+            int row = (GetMouseY() - view.topMargin) / view.cellSize;
+            int col = (GetMouseX() - view.leftMargin) / view.cellSize;
+
+            model.chording(row, col);
+        }
+
         // Reset
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) &&
             CheckCollisionPointRec(GetMousePosition(),{ (float)(GetScreenWidth() - view.resetSize) / 2, (float)view.resetY, (float)view.resetSize, (float)view.resetSize }))

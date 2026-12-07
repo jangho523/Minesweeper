@@ -45,6 +45,7 @@ namespace Minesweeper {
         void changeDifficulty();
         void zeroCascade(int row, int col);
         void openNeighbor(int row, int col);
+        void chording(int row, int col);
 
         // Getters
         GameState getGameState() { return gameState; }

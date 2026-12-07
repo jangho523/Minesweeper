@@ -207,6 +207,7 @@ namespace Minesweeper {
         timer = 0.f;
         explodedRow = -1;
         explodedCol = -1;
+        isMineExploded = false;
 
         generateBoard();
         calculateAdjacentMines();
@@ -252,19 +253,13 @@ namespace Minesweeper {
     {
         if (board[row][col].adjacentMines == 0)
         {
-            // First row
-            openNeighbor(row - 1, col - 1);
-            openNeighbor(row - 1, col);
-            openNeighbor(row - 1, col + 1);
-
-            // Second row
-            openNeighbor(row, col - 1);
-            openNeighbor(row, col + 1);
-
-            // Thrid row
-            openNeighbor(row + 1, col - 1);
-            openNeighbor(row + 1, col);
-            openNeighbor(row + 1, col + 1);
+            for (int i = row - 1; i <= row + 1; ++i)
+            {
+                for (int j = col - 1; j <= col + 1; ++j)
+                {
+                    openNeighbor(i,j);
+                }
+            }
         }
     }
 
@@ -281,6 +276,47 @@ namespace Minesweeper {
                 if (board[row][col].adjacentMines == 0)
                 {
                     zeroCascade(row, col);
+                }
+            }
+        }
+    }
+
+    void GameModel::chording(int row, int col)
+    {
+        if (gameState == GameState::Playing)
+        {
+            if (board[row][col].state == CellState::Revealed && board[row][col].adjacentMines != 0)
+            {
+                int count = 0;
+                
+                // count flag around cell
+                for (int i = row - 1; i <= row + 1; ++i)
+                {
+                    for (int j = col - 1; j <= col + 1; ++j)
+                    {
+                        if (i >= 0 && j >= 0 && i < rows && j < cols)
+                        {
+                            if (board[i][j].state == CellState::Flagged)
+                            {
+                                ++count;
+                            }
+                        }
+                    }
+                }
+
+                // Reveal neighbors if flag count matches
+                if (count == board[row][col].adjacentMines)
+                {
+                    for (int i = row - 1; i <= row + 1; ++i)
+                    {
+                        for (int j = col - 1; j <= col + 1; ++j)
+                        {
+                            if (i >= 0 && j >= 0 && i < rows && j < cols)
+                            {
+                                revealCell(i, j);
+                            }
+                        }
+                    }
                 }
             }
         }
