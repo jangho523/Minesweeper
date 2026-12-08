@@ -16,5 +16,6 @@ namespace Minesweeper {
         GameModel model;
         GameView view;
         GameController controller;
+        float scale = 1.0f;
     };
 }

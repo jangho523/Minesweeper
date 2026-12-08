@@ -34,7 +34,7 @@ namespace Minesweeper {
     void GameManager::draw() {
 
         Camera2D camera = { 0 };
-        camera.zoom = 1.0f;
+        camera.zoom = scale;
 
         if (model.getIsMineExploded())
         {
@@ -46,8 +46,6 @@ namespace Minesweeper {
         view.drawBoard(model);
         view.drawExplosionParticle(model);
 
-        EndMode2D();
-
         view.drawResetButton(model, controller.isMouseHeld(view, model), controller.isResetButtonHeld(view));
         view.drawStatistics(model);
         view.drawTimer(model);
@@ -58,6 +56,8 @@ namespace Minesweeper {
         {
             view.drawConfettiParticle(model);
         }
+
+        EndMode2D();
     }
 
     void GameManager::shutdown() {
@@ -65,6 +65,10 @@ namespace Minesweeper {
     }
 
     void GameManager::resizeWindow() {
-        SetWindowSize(view.leftMargin + model.getCols() * view.cellSize + view.rightMargin, view.topMargin + model.getRows() * view.cellSize + view.bottomMargin);
+        int width = view.leftMargin + model.getCols() * view.cellSize + view.rightMargin;
+        int height = view.topMargin + model.getRows() * view.cellSize + view.bottomMargin;
+
+        SetWindowSize(width * scale, height * scale);
+        SetMouseScale(1.0f / scale, 1.0f / scale);
     }
 }
