@@ -25,24 +25,27 @@ namespace Minesweeper {
         void unloadTextures();
         void createConfetti();
         void updateConfetti(float deltatime);
+        void drawTitle();
 
         // board config
+        int width = 0;
         int cellSize = 32;
         int leftMargin = 20;
         int rightMargin = 20;
-        int topMargin = 100;
+        int topMargin = 0;
+        int boardY = 180;
         int bottomMargin = 100;
-        int resetY = 40;
+        int resetY = 115;
         int resetSize = 48;
-        int timerY = 45;
+        int timerY = 120;
         int difficultyX = 20;
-        int difficultyY = 12;
+        int difficultyY = 85;
         int difficultySizeX = 80;
         int difficultySizeY = 30;
-        int difficultyTextOffsetX = 10;
-        int difficultyTextOffsetY = 17;
-        int mineCountY = 55;
-        int mineCountTextY = 62;
+        int difficultyTextOffsetX = 37;
+        int difficultyTextOffsetY = 89;
+        int mineCountY = 130;
+        int mineCountTextY = 137;
 
     private:
         Texture2D numbers[9];
@@ -59,5 +62,7 @@ namespace Minesweeper {
 
         float explosionTimer = 0.0f;
         Confetti confetti[100];
+
+        Font titleFont;
     };
 }

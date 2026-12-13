@@ -46,6 +46,13 @@ namespace Minesweeper {
         view.drawBoard(model);
         view.drawExplosionParticle(model);
 
+        EndMode2D();
+
+        camera.offset = { 0, 0 };
+
+        BeginMode2D(camera);
+
+        view.drawTitle();
         view.drawResetButton(model, controller.isMouseHeld(view, model), controller.isResetButtonHeld(view));
         view.drawStatistics(model);
         view.drawTimer(model);
@@ -65,10 +72,20 @@ namespace Minesweeper {
     }
 
     void GameManager::resizeWindow() {
-        int width = view.leftMargin + model.getCols() * view.cellSize + view.rightMargin;
-        int height = view.topMargin + model.getRows() * view.cellSize + view.bottomMargin;
+        view.width = view.leftMargin + model.getCols() * view.cellSize + view.rightMargin;
+        int height = view.boardY + view.topMargin + model.getRows() * view.cellSize + view.bottomMargin;
 
-        SetWindowSize(width * scale, height * scale);
+        SetWindowSize(view.width * scale, height * scale);
         SetMouseScale(1.0f / scale, 1.0f / scale);
+    }
+
+    void GameManager::changeScale()
+    {
+        scale += 0.5f;
+
+        if (scale > 2.0f)
+            scale = 1.0f;
+
+        resizeWindow();
     }
 }

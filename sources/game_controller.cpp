@@ -5,7 +5,7 @@ namespace Minesweeper {
         // Revealing
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
         {
-            int row = (GetMouseY() - view.topMargin) / view.cellSize;
+            int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
             int col = (GetMouseX() - view.leftMargin) / view.cellSize;
 
             model.revealCell(row, col);
@@ -14,7 +14,7 @@ namespace Minesweeper {
         // Toggling (Covered -> Flagged -> Questioned -> Covered)
         if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
         {
-            int row = (GetMouseY() - view.topMargin) / view.cellSize;
+            int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
             int col = (GetMouseX() - view.leftMargin) / view.cellSize;
 
             model.toggleFlag(row, col);
@@ -23,7 +23,7 @@ namespace Minesweeper {
         // Chording
         if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
         {
-            int row = (GetMouseY() - view.topMargin) / view.cellSize;
+            int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
             int col = (GetMouseX() - view.leftMargin) / view.cellSize;
 
             model.chording(row, col);
@@ -31,22 +31,24 @@ namespace Minesweeper {
 
         // Reset
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) &&
-            CheckCollisionPointRec(GetMousePosition(),{ (float)(GetScreenWidth() - view.resetSize) / 2, (float)view.resetY, (float)view.resetSize, (float)view.resetSize }))
+            CheckCollisionPointRec(GetMousePosition(),{ (float)(view.width - view.resetSize) / 2, (float)(view.resetY + view.topMargin), (float)view.resetSize, (float)view.resetSize }))
         {
             model.reset();
         }
 
         // Difficulty
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) &&
-            CheckCollisionPointRec(GetMousePosition(), { (float)view.difficultyX, (float)view.difficultyY, (float)view.difficultySizeX, (float)view.difficultySizeY }))
+            CheckCollisionPointRec(GetMousePosition(), { (float)view.difficultyX, (float)view.difficultyY + view.topMargin, (float)view.difficultySizeX, (float)view.difficultySizeY }))
         {
             model.changeDifficulty();
         }
     }
 
-    bool GameController::isInsideBoard(int x, int y, GameView& view, GameModel& model) {
+    bool GameController::isInsideBoard(int x, int y, GameView& view, GameModel& model)
+    {
         return x >= view.leftMargin && x < view.leftMargin + model.getCols() * view.cellSize &&
-            y >= view.topMargin && y < view.topMargin + model.getRows() * view.cellSize;
+            y >= view.boardY + view.topMargin &&
+            y < view.boardY + view.topMargin + model.getRows() * view.cellSize;
     }
 
     bool GameController::isMouseHeld(GameView& view, GameModel& model) {
@@ -55,6 +57,6 @@ namespace Minesweeper {
 
     bool GameController::isResetButtonHeld(GameView& view) {
         return IsMouseButtonDown(MOUSE_BUTTON_LEFT) &&
-            CheckCollisionPointRec(GetMousePosition(),{ (float)(GetScreenWidth() - view.resetSize) / 2, (float)view.resetY, (float)view.resetSize, (float)view.resetSize });
+            CheckCollisionPointRec(GetMousePosition(),{ (float)(view.width - view.resetSize) / 2, (float)view.resetY + view.topMargin, (float)view.resetSize, (float)view.resetSize });
     }
 }
