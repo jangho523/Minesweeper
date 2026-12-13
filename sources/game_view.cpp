@@ -23,22 +23,6 @@ namespace Minesweeper {
             explosionParticle[i] = LoadTexture(TextFormat("resources/explosion_%d.png", i));
         }
         titleFont = LoadFontEx("resources/LilitaOne-Regular.ttf", 96, nullptr, 0);
-
-        //SetTextureFilter(titleFont.texture, TEXTURE_FILTER_BILINEAR);
-        //for (int i = 1; i <= 8; ++i) {
-        //    SetTextureFilter(numbers[i], TEXTURE_FILTER_BILINEAR);
-        //}
-        //SetTextureFilter(covered, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(flagged, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(wrongFlagged, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(mineExploded, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(mineResult, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(questioned, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(revealed, TEXTURE_FILTER_BILINEAR);
-        //SetTextureFilter(questioned, TEXTURE_FILTER_BILINEAR);
-        //for (int i = 0; i < 5; ++i) {
-        //    SetTextureFilter(resetTexture[i], TEXTURE_FILTER_BILINEAR);
-        //}
     }
 
     void GameView::drawCell(int row, int col, GameModel& model)
@@ -131,32 +115,25 @@ namespace Minesweeper {
     void GameView::drawStatistics(GameModel& model)
     {
         if (model.getGameState() == GameState::Playing)
+        {
             return;
+        }
 
-        const char* title = model.getGameState() == GameState::Won
-            ? "YOU WIN!" : "GAME OVER";
+        const char* title = model.getGameState() == GameState::Won ? "YOU WIN!" : "GAME OVER";
 
         float x = leftMargin + model.getCols() * cellSize / 2.0f;
         float y = boardY + topMargin + model.getRows() * cellSize / 2.0f;
 
         // Background
-        DrawRectangleRounded(
-            { x - 120, y - 60, 240, 120 },
-            0.2f, 8, Fade(BLACK, 0.7f));
+        DrawRectangleRounded( { x - 120, y - 60, 240, 120 }, 0.2f, 8, Fade(BLACK, 0.7f));
 
         // Game Over / Win
         Vector2 titleSize = MeasureTextEx(titleFont, title, 32, 1);
-
-        DrawTextEx(titleFont, title,
-            { x - titleSize.x / 2, y - 48 },
-            32, 1, GetColor(0xF7E5ACFF));
+        DrawTextEx(titleFont, title, { x - titleSize.x / 2, y - 48 }, 32, 1, GetColor(0xF7E5ACFF));
 
         // Statistics
-        DrawTextEx(titleFont, TextFormat("Left Clicks: %d", model.getLeftClicks()),
-            { x - 95, y }, 20, 1, WHITE);
-
-        DrawTextEx(titleFont, TextFormat("Right Clicks: %d", model.getRightClicks()),
-            { x - 95, y + 28 }, 20, 1, WHITE);
+        DrawTextEx(titleFont, TextFormat("Left Clicks: %d", model.getLeftClicks()), { x - 95, y }, 20, 1, WHITE);
+        DrawTextEx(titleFont, TextFormat("Right Clicks: %d", model.getRightClicks()), { x - 95, y + 28 }, 20, 1, WHITE);
     }
 
     void GameView::drawTimer(GameModel& model)
@@ -164,11 +141,8 @@ namespace Minesweeper {
         float resetX = (width - resetSize) / 2.0f;
         float clockX = resetX + resetSize + 20;
 
-        DrawTextureEx(clock, { clockX, (float)(timerY + 10 + topMargin) }, 0, cellSize / 32.0f, WHITE);
-
-        DrawTextEx(titleFont, TextFormat("%.2f", model.getTimer()),
-            { clockX + 35, (float)(mineCountY + 3 + topMargin) },
-            30, 1, BLACK);
+        DrawTextureEx(clock, {clockX, (float)(timerY + 10 + topMargin) }, 0, cellSize / 16.0f, WHITE);
+        DrawTextEx(titleFont, TextFormat("%.2f", model.getTimer()), { clockX + 35, (float)(mineCountY + 3 + topMargin) }, 30, 1, BLACK);
     }
 
     void GameView::drawDifficulty(GameModel& model)
@@ -177,19 +151,13 @@ namespace Minesweeper {
 
         switch (model.getGameDifficulty()) {
         case GameDifficulty::Easy:
-            DrawTextEx(titleFont, "Easy",
-                { (float)(difficultyTextOffsetX), (float)(difficultyTextOffsetY + topMargin) },
-                23, 1, BLACK);
+            DrawTextEx(titleFont, "Easy", { (float)(difficultyTextOffsetX), (float)(difficultyTextOffsetY + topMargin) }, 23, 1, BLACK);
             break;
         case GameDifficulty::Normal:
-            DrawTextEx(titleFont, "Normal",
-                { (float)(difficultyTextOffsetX - 10), (float)(difficultyTextOffsetY + topMargin) },
-                23, 1, BLACK);
+            DrawTextEx(titleFont, "Normal", { (float)(difficultyTextOffsetX - 10), (float)(difficultyTextOffsetY + topMargin) }, 23, 1, BLACK);
             break;
         case GameDifficulty::Hard:
-            DrawTextEx(titleFont, "Hard",
-                { (float)(difficultyTextOffsetX), (float)(difficultyTextOffsetY + topMargin) },
-                23, 1, BLACK);
+            DrawTextEx(titleFont, "Hard", { (float)(difficultyTextOffsetX), (float)(difficultyTextOffsetY + topMargin) }, 23, 1, BLACK);
             break;
         }
     }
@@ -197,21 +165,13 @@ namespace Minesweeper {
     void GameView::drawTotalMines(GameModel& model)
     {
         float resetX = (width - resetSize) / 2.0f;
-
         float mineX = resetX - 120;
         float flagX = resetX - 55;
 
         DrawTextureEx(mineResult, { mineX, (float)(mineCountY + topMargin) }, 0, cellSize / 16.0f, WHITE);
-
-        DrawTextEx(titleFont, TextFormat("%d", model.getMineCount()),
-            { mineX + 34, (float)(mineCountTextY + topMargin) },
-            20, 1, DARKGRAY);
-
+        DrawTextEx(titleFont, TextFormat("%d", model.getMineCount()), { mineX + 34, (float)(mineCountTextY + topMargin) },20, 1, DARKGRAY);
         DrawTextureEx(flagged, { flagX, (float)(mineCountY + topMargin) }, 0, cellSize / 16.0f, WHITE);
-
-        DrawTextEx(titleFont, TextFormat("%d", model.getFlagCount()),
-            { flagX + 34, (float)(mineCountTextY + topMargin) },
-            20, 1, DARKGRAY);
+        DrawTextEx(titleFont, TextFormat("%d", model.getFlagCount()),{ flagX + 34, (float)(mineCountTextY + topMargin) }, 20, 1, DARKGRAY);
     }
 
     void GameView::drawExplosionParticle(GameModel& model)
@@ -328,7 +288,7 @@ namespace Minesweeper {
             fragment.velocity = {(float)GetRandomValue(-120, 120), (float)GetRandomValue(-180, -40)};
             fragment.size = GetRandomValue(5, 7);
             fragment.lifetime = 1.f;
-            fragment.colour = colours[GetRandomValue(0,4)];
+            fragment.colour = colours[GetRandomValue(0,3)];
 
             cellFragments.push_back(fragment);
         }

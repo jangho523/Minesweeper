@@ -40,15 +40,14 @@ namespace Minesweeper {
         {
             for (int col = 0; col < cols; col++)
             {
-                wasRevealed[row * cols + col] =
-                    model.getCell(row, col).state == CellState::Revealed;
+                wasRevealed[row * cols + col] = model.getCell(row, col).state == CellState::Revealed;
             }
         }
 
         // Handle input
         controller.handleInput(view, model);
 
-        // Create fragments for newly revealed cells
+        // create fragments for revealed cells
         if (rows == model.getRows() && cols == model.getCols())
         {
             for (int row = 0; row < rows; row++)
@@ -57,9 +56,7 @@ namespace Minesweeper {
                 {
                     Cell& cell = model.getCell(row, col);
 
-                    if (!wasRevealed[row * cols + col] &&
-                        cell.state == CellState::Revealed &&
-                        !cell.isMine)
+                    if (!wasRevealed[row * cols + col] && cell.state == CellState::Revealed && !cell.isMine)
                     {
                         view.createCellFragments(row, col);
                     }
