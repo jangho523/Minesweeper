@@ -9,6 +9,7 @@ namespace Minesweeper {
         void handleInput(GameView& view, GameModel& model);
         bool isMouseHeld(GameView& view, GameModel& model);
         bool isResetButtonHeld(GameView& view);
+        bool isCellPressed(int row, int col, GameView& view);
 
         bool getScaleClicked() const { return scaleClicked; }
         void setScaleClicked(bool value) { scaleClicked = value; }

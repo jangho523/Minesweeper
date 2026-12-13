@@ -20,5 +20,10 @@ namespace Minesweeper {
         float scale = 1.0f;
         Music bgMusic;
         Sound winSound;
+        Sound revealSound;
+        Sound flagSound;
+        Sound cancelSound;
+        Sound mineSound;
+        Sound ButtonUISound;
     };
 }

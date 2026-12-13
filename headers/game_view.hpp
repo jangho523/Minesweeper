@@ -1,12 +1,22 @@
 #pragma once
 #include "raylib.h"
 #include "game_model.hpp"
+#include <vector>
 
 namespace Minesweeper {
     struct Confetti {
         Vector2 position;
         Vector2 velocity;
         float size;
+        Color colour;
+    };
+
+    struct CellFragment
+    {
+        Vector2 position;
+        Vector2 velocity;
+        float size;
+        float lifetime;
         Color colour;
     };
 
@@ -27,6 +37,9 @@ namespace Minesweeper {
         void updateConfetti(float deltatime);
         void drawTitle();
         void drawScaleButton(float scale);
+        void createCellFragments(int row, int col);
+        void updateCellFragments(float deltaTime);
+        void drawCellFragments();
 
         // board config
         int width = 0;
@@ -53,6 +66,10 @@ namespace Minesweeper {
         int scaleSizeX = 80;
         int scaleSizeY = 30;
 
+        // when mouse pressing
+        int pressedRow = -1;
+        int pressedCol = -1;
+
     private:
         Texture2D numbers[9];
         Texture2D covered;
@@ -65,6 +82,7 @@ namespace Minesweeper {
         Texture2D resetTexture[5];
         Texture2D explosionParticle[8];
         Texture2D clock;
+        std::vector<CellFragment> cellFragments;
 
         float explosionTimer = 0.0f;
         Confetti confetti[100];

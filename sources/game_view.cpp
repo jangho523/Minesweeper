@@ -1,4 +1,5 @@
 #include "game_view.hpp"
+#include <algorithm>
 
 namespace Minesweeper {
     void GameView::loadTextures()
@@ -82,7 +83,16 @@ namespace Minesweeper {
             break;
         }
 
+        if (row == pressedRow &&
+            col == pressedCol &&
+            texture.id == covered.id)
+        {
+            texture = revealed;
+        }
+
         DrawTextureEx(texture, { (float)(leftMargin + col * cellSize), (float)(boardY + topMargin + row * cellSize) }, 0, cellSize / 16.0f, WHITE);
+
+        
     }
 
     void GameView::drawBoard(GameModel& model)
@@ -280,16 +290,12 @@ namespace Minesweeper {
     {
         float fontSize = 50.0f;
         float spacing = 1.0f;
-
-        Vector2 textSize = MeasureTextEx(titleFont, "MINESWEEPER", fontSize, spacing);
-
-        Vector2 position = { width / 2.0f, 10.0f + topMargin };
-        Vector2 origin = { textSize.x / 2.0f, 0 };
-
         float authorSize = 18.0f;
 
+        Vector2 textSize = MeasureTextEx(titleFont, "MINESWEEPER", fontSize, spacing);
+        Vector2 position = { width / 2.0f, 10.0f + topMargin };
+        Vector2 origin = { textSize.x / 2.0f, 0 };
         Vector2 authorTextSize = MeasureTextEx(titleFont, "by Sonstar", authorSize, 1.0f);
-
         Vector2 authorPosition = { position.x + textSize.x / 2.0f - authorTextSize.x, position.y + textSize.y };
 
         // Shadow
@@ -306,5 +312,57 @@ namespace Minesweeper {
     {
         DrawRectangleRounded({(float)scaleX, (float)(scaleY + topMargin), (float)scaleSizeX, (float)scaleSizeY }, 0.2f, 8, GetColor(0xE8D4EFFF));
         DrawTextEx(titleFont, TextFormat("%.0f%%", scale * 100), { (float)(scaleX + 16), (float)(scaleY + topMargin + 4) },23, 1, BLACK);
+    }
+
+    void GameView::createCellFragments(int row, int col)
+    {
+        float x = leftMargin + col * cellSize;
+        float y = boardY + topMargin + row * cellSize;
+
+        for (int i = 0; i < 6; i++)
+        {
+            CellFragment fragment;
+            Color colours[] = { PURPLE, VIOLET, DARKPURPLE, WHITE };
+
+            fragment.position = { x + GetRandomValue(0, cellSize), y + GetRandomValue(0, cellSize) };
+            fragment.velocity = {(float)GetRandomValue(-120, 120), (float)GetRandomValue(-180, -40)};
+            fragment.size = GetRandomValue(5, 7);
+            fragment.lifetime = 1.f;
+            fragment.colour = colours[GetRandomValue(0,4)];
+
+            cellFragments.push_back(fragment);
+        }
+    }
+
+    void GameView::updateCellFragments(float deltaTime)
+    {
+        for (auto& fragment : cellFragments)
+        {
+            fragment.velocity.y += 600.0f * deltaTime;
+            fragment.position.x += fragment.velocity.x * deltaTime;
+            fragment.position.y += fragment.velocity.y * deltaTime;
+            fragment.lifetime -= deltaTime;
+        }
+
+        for (int i = (int)cellFragments.size() - 1; i >= 0; i--)
+        {
+            if (cellFragments[i].lifetime <= 0.0f)
+            {
+                cellFragments.erase(cellFragments.begin() + i);
+            }
+        }
+    }
+
+    void GameView::drawCellFragments()
+    {
+        for (const auto& fragment : cellFragments)
+        {
+            float alpha = fragment.lifetime / 0.5f;
+            if (alpha > 1.0f)
+            {
+                alpha = 1.0f;
+            }
+            DrawRectangleV(fragment.position, { fragment.size, fragment.size }, Fade(fragment.colour, alpha));
+        }
     }
 }

@@ -49,6 +49,23 @@ namespace Minesweeper {
         {
             scaleClicked = true;
         }
+
+        view.pressedRow = -1;
+        view.pressedCol = -1;
+
+        if (model.getGameState() == GameState::Playing &&
+            IsMouseButtonDown(MOUSE_BUTTON_LEFT) &&
+            isInsideBoard(GetMouseX(), GetMouseY(), view, model))
+        {
+            int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
+            int col = (GetMouseX() - view.leftMargin) / view.cellSize;
+
+            if (isCellPressed(row, col, view))
+            {
+                view.pressedRow = row;
+                view.pressedCol = col;
+            }
+        }
     }
     
 
@@ -66,5 +83,18 @@ namespace Minesweeper {
     bool GameController::isResetButtonHeld(GameView& view) {
         return IsMouseButtonDown(MOUSE_BUTTON_LEFT) &&
             CheckCollisionPointRec(GetMousePosition(),{ (float)(view.width - view.resetSize) / 2, (float)view.resetY + view.topMargin, (float)view.resetSize, (float)view.resetSize });
+    }
+
+    bool GameController::isCellPressed(int row, int col, GameView& view)
+    {
+        if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        {
+            return false;
+        }
+
+        int mouseRow = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
+        int mouseCol = (GetMouseX() - view.leftMargin) / view.cellSize;
+
+        return mouseRow == row && mouseCol == col;
     }
 }
