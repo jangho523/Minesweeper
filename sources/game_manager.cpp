@@ -5,11 +5,21 @@ namespace Minesweeper {
         model.reset();
         view.loadTextures();
         resizeWindow();
+
+        InitAudioDevice();
+
+        bgMusic = LoadMusicStream("resources/Groovy booty.ogg");
+        winSound = LoadSound("resources/congrats.wav");
+
+        bgMusic.looping = true;
+        SetMusicVolume(bgMusic, 0.25f);
+        PlayMusicStream(bgMusic);
     }
 
     void GameManager::update() {
         GameDifficulty oldDifficulty = model.getGameDifficulty();
         GameState oldState = model.getGameState();
+        UpdateMusicStream(bgMusic);
 
         controller.handleInput(view, model);
         
@@ -23,6 +33,7 @@ namespace Minesweeper {
         if (oldState != GameState::Won && model.getGameState() == GameState::Won)
         {
             view.createConfetti();
+            PlaySound(winSound);
         }
 
         if (model.getGameState() == GameState::Won)
@@ -76,6 +87,9 @@ namespace Minesweeper {
 
     void GameManager::shutdown() {
         view.unloadTextures();
+        UnloadMusicStream(bgMusic);
+        UnloadSound(winSound);
+        CloseAudioDevice();
     }
 
     void GameManager::resizeWindow() {

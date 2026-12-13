@@ -18,5 +18,7 @@ namespace Minesweeper {
         GameView view;
         GameController controller;
         float scale = 1.0f;
+        Music bgMusic;
+        Sound winSound;
     };
 }
