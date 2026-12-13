@@ -10,8 +10,12 @@ namespace Minesweeper {
         bool isMouseHeld(GameView& view, GameModel& model);
         bool isResetButtonHeld(GameView& view);
 
+        bool getScaleClicked() const { return scaleClicked; }
+        void setScaleClicked(bool value) { scaleClicked = value; }
+
     private:
         bool isInsideBoard(int x, int y, GameView& view, GameModel& model);
+        bool scaleClicked = false;
     };
 }
 

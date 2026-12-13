@@ -21,8 +21,9 @@ namespace Minesweeper {
         for (int i = 0; i < 8; ++i) {
             explosionParticle[i] = LoadTexture(TextFormat("resources/explosion_%d.png", i));
         }
-        titleFont = LoadFontEx("resources/LilitaOne-Regular.ttf", 64, nullptr, 0);
+        titleFont = LoadFontEx("resources/LilitaOne-Regular.ttf", 96, nullptr, 0);
 
+        //SetTextureFilter(titleFont.texture, TEXTURE_FILTER_BILINEAR);
         //for (int i = 1; i <= 8; ++i) {
         //    SetTextureFilter(numbers[i], TEXTURE_FILTER_BILINEAR);
         //}
@@ -119,24 +120,44 @@ namespace Minesweeper {
 
     void GameView::drawStatistics(GameModel& model)
     {
-        if (model.getGameState() != GameState::Playing)
-        {
-            DrawTextEx(titleFont, TextFormat("Left Clicks: %d", model.getLeftClicks()),
-                { (float)leftMargin, (float)(boardY + topMargin + model.getRows() * cellSize + 20) },
-                20, 1, DARKGRAY);
+        if (model.getGameState() == GameState::Playing)
+            return;
 
-            DrawTextEx(titleFont, TextFormat("Right Clicks: %d", model.getRightClicks()),
-                { (float)leftMargin, (float)(boardY + topMargin + model.getRows() * cellSize + 45) },
-                20, 1, DARKGRAY);
-        }
+        const char* title = model.getGameState() == GameState::Won
+            ? "YOU WIN!" : "GAME OVER";
+
+        float x = leftMargin + model.getCols() * cellSize / 2.0f;
+        float y = boardY + topMargin + model.getRows() * cellSize / 2.0f;
+
+        // Background
+        DrawRectangleRounded(
+            { x - 120, y - 60, 240, 120 },
+            0.2f, 8, Fade(BLACK, 0.7f));
+
+        // Game Over / Win
+        Vector2 titleSize = MeasureTextEx(titleFont, title, 32, 1);
+
+        DrawTextEx(titleFont, title,
+            { x - titleSize.x / 2, y - 48 },
+            32, 1, GetColor(0xF7E5ACFF));
+
+        // Statistics
+        DrawTextEx(titleFont, TextFormat("Left Clicks: %d", model.getLeftClicks()),
+            { x - 95, y }, 20, 1, WHITE);
+
+        DrawTextEx(titleFont, TextFormat("Right Clicks: %d", model.getRightClicks()),
+            { x - 95, y + 28 }, 20, 1, WHITE);
     }
 
     void GameView::drawTimer(GameModel& model)
     {
-        DrawTextureEx(clock, { (float)(width / 2 + 40), (float)(timerY + 10 + topMargin) }, 0, cellSize / 32.0f, WHITE);
+        float resetX = (width - resetSize) / 2.0f;
+        float clockX = resetX + resetSize + 20;
+
+        DrawTextureEx(clock, { clockX, (float)(timerY + 10 + topMargin) }, 0, cellSize / 32.0f, WHITE);
 
         DrawTextEx(titleFont, TextFormat("%.2f", model.getTimer()),
-            { (float)(width / 2 + resetSize + 30), (float)(mineCountY + 3 + topMargin) },
+            { clockX + 35, (float)(mineCountY + 3 + topMargin) },
             30, 1, BLACK);
     }
 
@@ -165,16 +186,21 @@ namespace Minesweeper {
 
     void GameView::drawTotalMines(GameModel& model)
     {
-        DrawTextureEx(mineResult, { (float)leftMargin, (float)(mineCountY + topMargin) }, 0, cellSize / 16.0f, WHITE);
+        float resetX = (width - resetSize) / 2.0f;
+
+        float mineX = resetX - 120;
+        float flagX = resetX - 55;
+
+        DrawTextureEx(mineResult, { mineX, (float)(mineCountY + topMargin) }, 0, cellSize / 16.0f, WHITE);
 
         DrawTextEx(titleFont, TextFormat("%d", model.getMineCount()),
-            { (float)(leftMargin + 34), (float)(mineCountTextY + topMargin) },
+            { mineX + 34, (float)(mineCountTextY + topMargin) },
             20, 1, DARKGRAY);
 
-        DrawTextureEx(flagged, { (float)(leftMargin + 60), (float)(mineCountY + topMargin) }, 0, cellSize / 16.0f, WHITE);
+        DrawTextureEx(flagged, { flagX, (float)(mineCountY + topMargin) }, 0, cellSize / 16.0f, WHITE);
 
         DrawTextEx(titleFont, TextFormat("%d", model.getFlagCount()),
-            { (float)(leftMargin + 96), (float)(mineCountTextY + topMargin) },
+            { flagX + 34, (float)(mineCountTextY + topMargin) },
             20, 1, DARKGRAY);
     }
 
@@ -252,29 +278,33 @@ namespace Minesweeper {
 
     void GameView::drawTitle()
     {
-        const char* title = "MINESWEEPER";
         float fontSize = 50.0f;
         float spacing = 1.0f;
 
-        Vector2 textSize = MeasureTextEx(titleFont, title, fontSize, spacing);
+        Vector2 textSize = MeasureTextEx(titleFont, "MINESWEEPER", fontSize, spacing);
 
         Vector2 position = { width / 2.0f, 10.0f + topMargin };
         Vector2 origin = { textSize.x / 2.0f, 0 };
 
-        const char* author = "by Sonstar";
         float authorSize = 18.0f;
 
-        Vector2 authorTextSize = MeasureTextEx(titleFont, author, authorSize, 1.0f);
+        Vector2 authorTextSize = MeasureTextEx(titleFont, "by Sonstar", authorSize, 1.0f);
 
         Vector2 authorPosition = { position.x + textSize.x / 2.0f - authorTextSize.x, position.y + textSize.y };
 
         // Shadow
-        DrawTextPro(titleFont, title, { position.x + 3, position.y + 4 },origin, 0, fontSize, spacing, GetColor(0x76518FFF));
+        DrawTextPro(titleFont, "MINESWEEPER", { position.x + 3, position.y + 4 },origin, 0, fontSize, spacing, GetColor(0x76518FFF));
 
         // Main text
-        DrawTextPro(titleFont, title, position, origin, 0, fontSize, spacing, GetColor(0xF7E5ACFF));
+        DrawTextPro(titleFont, "MINESWEEPER", position, origin, 0, fontSize, spacing, GetColor(0xF7E5ACFF));
 
         // By Sonstar
-        DrawTextPro(titleFont, author, authorPosition, { 0, 0 }, 0, authorSize, 1.0f, DARKGRAY);
+        DrawTextPro(titleFont, "by Sonstar", authorPosition, { 0, 0 }, 0, authorSize, 1.0f, DARKGRAY);
+    }
+
+    void GameView::drawScaleButton(float scale)
+    {
+        DrawRectangleRounded({(float)scaleX, (float)(scaleY + topMargin), (float)scaleSizeX, (float)scaleSizeY }, 0.2f, 8, GetColor(0xE8D4EFFF));
+        DrawTextEx(titleFont, TextFormat("%.0f%%", scale * 100), { (float)(scaleX + 16), (float)(scaleY + topMargin + 4) },23, 1, BLACK);
     }
 }

@@ -26,6 +26,7 @@ namespace Minesweeper {
         void createConfetti();
         void updateConfetti(float deltatime);
         void drawTitle();
+        void drawScaleButton(float scale);
 
         // board config
         int width = 0;
@@ -34,9 +35,10 @@ namespace Minesweeper {
         int rightMargin = 20;
         int topMargin = 0;
         int boardY = 180;
-        int bottomMargin = 100;
+        int bottomMargin = 20;
         int resetY = 115;
         int resetSize = 48;
+        int timerX = 120;
         int timerY = 120;
         int difficultyX = 20;
         int difficultyY = 85;
@@ -46,6 +48,10 @@ namespace Minesweeper {
         int difficultyTextOffsetY = 89;
         int mineCountY = 130;
         int mineCountTextY = 137;
+        int scaleX = 0;
+        int scaleY = 85;
+        int scaleSizeX = 80;
+        int scaleSizeY = 30;
 
     private:
         Texture2D numbers[9];

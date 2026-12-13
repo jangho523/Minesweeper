@@ -29,6 +29,12 @@ namespace Minesweeper {
         {
             view.updateConfetti(GetFrameTime());
         }
+
+        if (controller.getScaleClicked())
+        {
+            changeScale();
+            controller.setScaleClicked(false);
+        }
     }
 
     void GameManager::draw() {
@@ -58,6 +64,7 @@ namespace Minesweeper {
         view.drawTimer(model);
         view.drawDifficulty(model);
         view.drawTotalMines(model);
+        view.drawScaleButton(scale);
 
         if (model.getGameState() == GameState::Won)
         {
@@ -77,11 +84,12 @@ namespace Minesweeper {
 
         SetWindowSize(view.width * scale, height * scale);
         SetMouseScale(1.0f / scale, 1.0f / scale);
+        view.scaleX = view.width - view.rightMargin - view.scaleSizeX;
     }
 
     void GameManager::changeScale()
     {
-        scale += 0.5f;
+        scale += 0.25f;
 
         if (scale > 2.0f)
             scale = 1.0f;

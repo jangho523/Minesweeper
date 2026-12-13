@@ -31,7 +31,7 @@ namespace Minesweeper {
 
         // Reset
         if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) &&
-            CheckCollisionPointRec(GetMousePosition(),{ (float)(view.width - view.resetSize) / 2, (float)(view.resetY + view.topMargin), (float)view.resetSize, (float)view.resetSize }))
+            CheckCollisionPointRec(GetMousePosition(), { (float)(view.width - view.resetSize) / 2, (float)(view.resetY + view.topMargin), (float)view.resetSize, (float)view.resetSize }))
         {
             model.reset();
         }
@@ -42,7 +42,15 @@ namespace Minesweeper {
         {
             model.changeDifficulty();
         }
+
+        // Scale
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) &&
+            CheckCollisionPointRec(GetMousePosition(),{ (float)view.scaleX, (float)(view.scaleY + view.topMargin), (float)view.scaleSizeX, (float)view.scaleSizeY}))
+        {
+            scaleClicked = true;
+        }
     }
+    
 
     bool GameController::isInsideBoard(int x, int y, GameView& view, GameModel& model)
     {
