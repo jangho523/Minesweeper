@@ -1,5 +1,4 @@
 #include "game_view.hpp"
-#include <algorithm>
 
 namespace Minesweeper {
     void GameView::loadTextures()
@@ -67,9 +66,15 @@ namespace Minesweeper {
             break;
         }
 
-        if (row == pressedRow &&
-            col == pressedCol &&
-            texture.id == covered.id)
+        bool pressed = row == pressedRow && col == pressedCol;
+
+        if (chordPressed)
+        {
+            pressed = row >= pressedRow - 1 && row <= pressedRow + 1 &&
+                col >= pressedCol - 1 && col <= pressedCol + 1;
+        }
+
+        if (pressed && texture.id == covered.id)
         {
             texture = revealed;
         }

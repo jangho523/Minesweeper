@@ -70,6 +70,8 @@ namespace Minesweeper {
         int pressedRow = -1;
         int pressedCol = -1;
 
+        bool chordPressed = false;
+
     private:
         Texture2D numbers[9];
         Texture2D covered;

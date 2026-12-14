@@ -17,6 +17,9 @@ namespace Minesweeper {
     private:
         bool isInsideBoard(int x, int y, GameView& view, GameModel& model);
         bool scaleClicked = false;
+        bool chordHeld = false;
+        int chordRow = -1;
+        int chordCol = -1;
     };
 }
 

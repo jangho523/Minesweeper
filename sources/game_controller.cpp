@@ -3,7 +3,7 @@
 namespace Minesweeper {
     void GameController::handleInput(GameView& view, GameModel& model) {
         // Revealing
-        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
+        if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) && !view.chordPressed && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
         {
             int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
             int col = (GetMouseX() - view.leftMargin) / view.cellSize;
@@ -12,7 +12,7 @@ namespace Minesweeper {
         }
 
         // Toggling (Covered -> Flagged -> Questioned -> Covered)
-        if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
+        if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT) && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
         {
             int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
             int col = (GetMouseX() - view.leftMargin) / view.cellSize;
@@ -21,7 +21,7 @@ namespace Minesweeper {
         }
 
         // Chording
-        if (IsMouseButtonReleased(MOUSE_BUTTON_MIDDLE) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
+        if (view.chordPressed && (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) || IsMouseButtonReleased(MOUSE_BUTTON_RIGHT)) && isInsideBoard(GetMouseX(), GetMouseY(), view, model))
         {
             int row = (GetMouseY() - view.boardY - view.topMargin) / view.cellSize;
             int col = (GetMouseX() - view.leftMargin) / view.cellSize;
@@ -50,6 +50,7 @@ namespace Minesweeper {
             scaleClicked = true;
         }
 
+        // when mouse pressing, show reveal image
         view.pressedRow = -1;
         view.pressedCol = -1;
 
@@ -66,6 +67,8 @@ namespace Minesweeper {
                 view.pressedCol = col;
             }
         }
+
+        view.chordPressed = IsMouseButtonDown(MOUSE_BUTTON_LEFT) && IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
     }
     
 
